@@ -13,10 +13,15 @@
 {% endfor %}
 {% endif %}
 
-{% if site['destination_tls_server_name'] is defined %}
+{% if site['destination_tls_server_name'] is defined or site['destination_tls_insecure_skip_verify'] is defined %}
     transport http {
       tls
+{% if site['destination_tls_server_name'] is defined %}
       tls_server_name {{ site['destination_tls_server_name'] }}
+{% endif %}
+{% if site['destination_tls_insecure_skip_verify'] is defined and site['destination_tls_insecure_skip_verify'] %}
+      tls_insecure_skip_verify
+{% endif %}
     }
 {% endif %}
 
