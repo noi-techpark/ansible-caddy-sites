@@ -13,6 +13,13 @@
 {% endfor %}
 {% endif %}
 
+{% if site['destination_tls_server_name'] is defined %}
+    transport http {
+      tls
+      tls_server_name {{ site['destination_tls_server_name'] }}
+    }
+{% endif %}
+
   }
 
 {# Check for global or local compression option #}
